@@ -22,7 +22,11 @@ MAX_CHARS = 180
 
 
 def validate(text):
-    """Gate: 1-180 characters of non-blank UTF-8, exactly one sentence."""
+    """Gate: 1-180 characters of non-blank UTF-8, exactly one sentence.
+
+    Revised after a first local run: also reject double spaces and a
+    lowercase opening, so the printed line stays clean for the judge.
+    """
     assert isinstance(text, str), "entry must be a string"
     assert text.strip(), "entry must not be only whitespace"
     assert 1 <= len(text) <= MAX_CHARS, (
@@ -31,6 +35,8 @@ def validate(text):
     assert text.endswith(".") and text.count(".") == 1, (
         "entry must be exactly one sentence"
     )
+    assert "  " not in text, "entry must not contain double spaces"
+    assert text[0].isupper(), "entry must open with a capital letter"
     text.encode("utf-8")
     return text
 
